@@ -33,7 +33,7 @@ env:
 
 jobs:
   setup:
-    runs-on: ubuntu-22.04-s390x
+    runs-on: ubuntu-24.04-s390x
     # Only run scheduled jobs if we're on the right branch
     if: |
       github.event_name != 'schedule' ||
@@ -79,17 +79,17 @@ jobs:
           maxscale-tag: ${{ matrix.maxscale-tag || ''}}
 
       - name: make ubuntu
-        if: ${{ startsWith(matrix.os, 'ubuntu-22.04-s390x') }}
+        if: ${{ startsWith(matrix.os, 'ubuntu-24.04-s390x') }}
         run: |
           sudo apt install unixodbc-dev
           cmake -DCONC_WITH_MSI=OFF -DCONC_WITH_UNIT_TESTS=OFF -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=OPENSSL .
-          cmake --build . --config RelWithDebInfo 
+          cmake --build . --config RelWithDebInfo
 
       - name: Run test suite
         shell: bash
         run: |
           echo "$PWD"
-          
+
           chmod 777 test
           ls -lrta
           cd ./test
